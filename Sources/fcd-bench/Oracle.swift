@@ -19,8 +19,6 @@ struct ExactOracleResult {
 }
 
 enum ExactCpuOracle {
-    static let creaseR2: Float = 0.0024 * 0.0024
-
     @inline(__always)
     static func packKey(_ a: UInt32, _ b: UInt32) -> UInt64 {
         (UInt64(a) << 32) | UInt64(b)
@@ -102,7 +100,8 @@ enum ExactCpuOracle {
     }
 
     /// Compute exact VT + EE ground truth on a single frame using an exact CPU 3D spatial hash.
-    static func evaluate(mesh: CollisionMesh, pos: [Float], queryRadius: Float, topK: Int = 4) -> ExactOracleResult {
+    static func evaluate(mesh: CollisionMesh, pos: [Float], queryRadius: Float, topK: Int = 4, creaseRadius: Float = 0.0024) -> ExactOracleResult {
+        let creaseR2 = creaseRadius * creaseRadius
         let vCount = mesh.vertexCount
         let fCount = mesh.faceCount
         let eCount = mesh.edgeCount
@@ -160,7 +159,7 @@ enum ExactCpuOracle {
                             let a = readV3(pos, Int(f0)), b = readV3(pos, Int(f1)), c = readV3(pos, Int(f2))
                             let d2 = triDistSq(a, b, c, p)
                             if d2 >= r2 { continue }
-                            // Match 1-ring exclusion with 2.4mm crease guard
+                            // Match 1-ring exclusion with crease guard
                             let isAdj = is1Ring(mesh.vertAdj8, v, f0) || is1Ring(mesh.vertAdj8, v, f1) || is1Ring(mesh.vertAdj8, v, f2)
                             if isAdj && d2 >= creaseR2 { continue }
                             hits.append((d2, UInt32(f)))
