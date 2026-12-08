@@ -562,7 +562,7 @@ kernel void st_prop_ee(
             ((device uint4*)eeCandOut)[e] = uint4(bestId[0], bestId[1], bestId[2], bestId[3]);
             for (uint k = 0u; k < CAND_K; k++) {
                 uint oid = bestId[k];
-                if (oid != INVALID_ID && oid > e) {
+                if (oid != INVALID_ID) {
                     emitE[emitCnt++] = oid;
                 }
             }
@@ -579,8 +579,8 @@ kernel void st_prop_ee(
         uint dst = sgBase + simd_prefix_exclusive_sum(emitCnt);
         uint maxW = (dst < u.maxEePairs) ? min(emitCnt, u.maxEePairs - dst) : 0u;
         for (uint k = 0u; k < maxW; k++) {
-            eePair0[dst + k] = e;
-            eePair1[dst + k] = emitE[k];
+            eePair0[dst + k] = min(e, emitE[k]);
+            eePair1[dst + k] = max(e, emitE[k]);
         }
     }
 }
