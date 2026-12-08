@@ -224,6 +224,8 @@ let args = CommandLine.arguments
 if let idx = args.firstIndex(of: "--json"), idx + 1 < args.count {
     jsonOutPath = args[idx + 1]
 }
+// `--stress` runs the opt-in regression scenes from Stress.swift instead of the 5-scene leaderboard
+let stressMode = args.contains("--stress")
 
 guard let device = MTLCreateSystemDefaultDevice() else {
     fputs("ERROR: No Metal device available.\n", stderr)
@@ -233,7 +235,7 @@ guard let device = MTLCreateSystemDefaultDevice() else {
 print("# FastCollision Benchmark Scoreboard (`\(device.name)`)")
 print("Independent frozen CPU spatial-hash oracle | Median-of-3 GPU timing | 3-substep temporal recall | VT + EE\n")
 
-let scenarios = makeScenarios()
+let scenarios = stressMode ? makeStressScenarios() : makeScenarios()
 let algoSpecs: [(label: String, backend: CollisionBackend, hashStride: Int, bvhStride: Int)] = [
     ("bvh8 (exact, s=1)",  .bvh8,  2, 1),
     ("bvh8 (amort, s=2)",  .bvh8,  2, 2),
@@ -265,7 +267,9 @@ for sc in scenarios {
             hashStride: spec.hashStride,
             bvhStride: spec.bvhStride
         )
+        let allocBefore = device.currentAllocatedSize
         let eng = try! FastCollisionEngine(device: device, mesh: mesh, config: cfg)
+        let engineMb = Double(max(0, device.currentAllocatedSize - allocBefore)) / (1024.0 * 1024.0)
 
         // Median-of-3 runs for stable GPU timing (quality measured on run 0)
         var runAvgMs = [Double]()
@@ -359,6 +363,7 @@ for sc in scenarios {
             "ee_top4": eeRec,
             "bloat": bloat,
             "invalid": invalidCnt,
+            "engine_mb": engineMb,
         ])
 
         totals[aIdx].totalMs += medianMs
@@ -415,7 +420,12 @@ if let path = jsonOutPath {
     }
 }
 
-if anyFail {
+if stressMode && !checkStressExpectations(jsonScenes) {
+    fputs("\nERROR: One or more stress expectations failed.\n", stderr)
+    exit(1)
+}
+
+if anyFail && !stressMode {
     fputs("\nERROR: One or more backends returned FAIL.\n", stderr)
     exit(1)
 }
