@@ -48,6 +48,13 @@ inline uint hashCell3(int3 c, uint mask) {
     return h & mask;
 }
 
+// PCG-style integer hash (per-frame random numbers for reservoir sampling)
+inline uint pcgHash(uint x) {
+    uint s = x * 747796405u + 2891336453u;
+    uint w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u;
+    return (w >> 22u) ^ w;
+}
+
 inline float triangleDistSq(float3 a, float3 b, float3 c, float3 p) {
     float3 ab = b - a;
     float3 ac = c - a;
@@ -194,6 +201,13 @@ kernel void st_insert_hash(
         uint slot = atomic_fetch_add_explicit(&faceHashCount[h], 1u, memory_order_relaxed);
         if (slot < HASH_SLOTS_VT) {
             faceHashSlots[h * 8u + slot] = f;
+        } else {
+            // Bucket full: reservoir-sample, so the j-th arrival replaces a random slot with p = 8/(j+1).
+            // Over frames every face in an overflowing bucket gets sampled, not just the first 8 to arrive.
+            uint r = pcgHash(f ^ (u.detectCount * 0x9E3779B9u)) % (slot + 1u);
+            if (r < HASH_SLOTS_VT) {
+                faceHashSlots[h * 8u + r] = f;
+            }
         }
     }
 }

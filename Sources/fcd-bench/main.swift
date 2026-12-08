@@ -224,6 +224,8 @@ let args = CommandLine.arguments
 if let idx = args.firstIndex(of: "--json"), idx + 1 < args.count {
     jsonOutPath = args[idx + 1]
 }
+// `--stress` runs the opt-in regression scenes from Stress.swift instead of the 5-scene leaderboard
+let stressMode = args.contains("--stress")
 
 guard let device = MTLCreateSystemDefaultDevice() else {
     fputs("ERROR: No Metal device available.\n", stderr)
@@ -233,7 +235,7 @@ guard let device = MTLCreateSystemDefaultDevice() else {
 print("# FastCollision Benchmark Scoreboard (`\(device.name)`)")
 print("Independent frozen CPU spatial-hash oracle | Median-of-3 GPU timing | 3-substep temporal recall | VT + EE\n")
 
-let scenarios = makeScenarios()
+let scenarios = stressMode ? makeStressScenarios() : makeScenarios()
 let algoSpecs: [(label: String, backend: CollisionBackend, hashStride: Int, bvhStride: Int)] = [
     ("bvh8 (exact, s=1)",  .bvh8,  2, 1),
     ("bvh8 (amort, s=2)",  .bvh8,  2, 2),
@@ -415,7 +417,12 @@ if let path = jsonOutPath {
     }
 }
 
-if anyFail {
+if stressMode && !checkStressExpectations(jsonScenes) {
+    fputs("\nERROR: One or more stress expectations failed.\n", stderr)
+    exit(1)
+}
+
+if anyFail && !stressMode {
     fputs("\nERROR: One or more backends returned FAIL.\n", stderr)
     exit(1)
 }
