@@ -224,6 +224,8 @@ let args = CommandLine.arguments
 if let idx = args.firstIndex(of: "--json"), idx + 1 < args.count {
     jsonOutPath = args[idx + 1]
 }
+// `--stress` runs the opt-in regression scenes from Stress.swift instead of the 5-scene leaderboard
+let stressMode = args.contains("--stress")
 
 guard let device = MTLCreateSystemDefaultDevice() else {
     fputs("ERROR: No Metal device available.\n", stderr)
@@ -233,7 +235,7 @@ guard let device = MTLCreateSystemDefaultDevice() else {
 print("# FastCollision Benchmark Scoreboard (`\(device.name)`)")
 print("Independent frozen CPU spatial-hash oracle | Median-of-3 GPU timing | 3-substep temporal recall | VT + EE\n")
 
-let scenarios = makeScenarios()
+let scenarios = stressMode ? makeStressScenarios() : makeScenarios()
 let algoSpecs: [(label: String, backend: CollisionBackend, hashStride: Int, bvhStride: Int)] = [
     ("bvh8 (exact, s=1)",  .bvh8,  2, 1),
     ("bvh8 (amort, s=2)",  .bvh8,  2, 2),
@@ -246,6 +248,14 @@ var jsonScenes = [[String: Any]]()
 for sc in scenarios {
     let mesh = CollisionMesh(restPositions: sc.restPos, faces: sc.faces)
     let frames = (0..<sc.steps).map { sc.makeFrame($0) }
+
+    // Full (untruncated) 1-ring per vertex: a 1-ring-local pair beyond the crease guard is illegal.
+    var ring1 = [Set<UInt32>](repeating: [], count: mesh.vertexCount)
+    for e in 0..<mesh.edgeCount {
+        let a = mesh.edges[e * 2], b = mesh.edges[e * 2 + 1]
+        ring1[Int(a)].insert(b)
+        ring1[Int(b)].insert(a)
+    }
 
     var oracles = [Int: ExactOracleResult]()
     for es in sc.evalSteps {
@@ -296,6 +306,13 @@ for sc in scenarios {
                     }
                     let f0 = mesh.faces[Int(f) * 3], f1 = mesh.faces[Int(f) * 3 + 1], f2 = mesh.faces[Int(f) * 3 + 2]
                     if v == f0 || v == f1 || v == f2 { invalidCnt += 1; continue }
+                    let rv = ring1[Int(v)]
+                    if rv.contains(f0) || rv.contains(f1) || rv.contains(f2) {
+                        let p = frames[s]
+                        let d2 = ExactCpuOracle.triDistSq(ExactCpuOracle.readV3(p, Int(f0)), ExactCpuOracle.readV3(p, Int(f1)),
+                                                          ExactCpuOracle.readV3(p, Int(f2)), ExactCpuOracle.readV3(p, Int(v)))
+                        if d2 >= ExactCpuOracle.creaseR2 { invalidCnt += 1; continue }
+                    }
                     vtSet.insert(ExactCpuOracle.packKey(v, f))
                 }
 
@@ -310,6 +327,13 @@ for sc in scenarios {
                     let u0 = mesh.edges[Int(lo) * 2], u1 = mesh.edges[Int(lo) * 2 + 1]
                     let v0 = mesh.edges[Int(hi) * 2], v1 = mesh.edges[Int(hi) * 2 + 1]
                     if u0 == v0 || u0 == v1 || u1 == v0 || u1 == v1 { invalidCnt += 1; continue }
+                    let r0 = ring1[Int(u0)], r1 = ring1[Int(u1)]
+                    if r0.contains(v0) || r0.contains(v1) || r1.contains(v0) || r1.contains(v1) {
+                        let p = frames[s]
+                        let d2 = ExactCpuOracle.edgeDistSq(ExactCpuOracle.readV3(p, Int(u0)), ExactCpuOracle.readV3(p, Int(u1)),
+                                                           ExactCpuOracle.readV3(p, Int(v0)), ExactCpuOracle.readV3(p, Int(v1)))
+                        if d2 >= ExactCpuOracle.creaseR2 { invalidCnt += 1; continue }
+                    }
                     eeSet.insert(ExactCpuOracle.packKey(lo, hi))
                 }
 
@@ -415,7 +439,12 @@ if let path = jsonOutPath {
     }
 }
 
-if anyFail {
+if stressMode && !checkStressExpectations(jsonScenes) {
+    fputs("\nERROR: One or more stress expectations failed.\n", stderr)
+    exit(1)
+}
+
+if anyFail && !stressMode {
     fputs("\nERROR: One or more backends returned FAIL.\n", stderr)
     exit(1)
 }
