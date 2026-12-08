@@ -507,6 +507,7 @@ public final class FastCollisionEngine {
         enc.setBuffer(vtPairV, offset: 0, index: 10)
         enc.setBuffer(vtPairF, offset: 0, index: 11)
         enc.setBuffer(bufRestPos, offset: 0, index: 12)
+        enc.setBuffer(bufVertAdj8, offset: 0, index: 13)
         enc.dispatchThreadgroups(MTLSize(width: (v + 127) / 128, height: 1, depth: 1),
                                  threadsPerThreadgroup: MTLSize(width: 128, height: 1, depth: 1))
         enc.memoryBarrier(scope: .buffers)
@@ -523,7 +524,7 @@ public final class FastCollisionEngine {
         enc.setBuffer(counters, offset: 0, index: 8)
         enc.setBuffer(eePair0, offset: 0, index: 9)
         enc.setBuffer(eePair1, offset: 0, index: 10)
-        enc.setBuffer(bufVertGraph8, offset: 0, index: 11)
+        enc.setBuffer(bufVertAdj8, offset: 0, index: 11)
         enc.setBuffer(bufStEdgeData, offset: 0, index: 12)
         enc.dispatchThreadgroups(MTLSize(width: (e + 127) / 128, height: 1, depth: 1),
                                  threadsPerThreadgroup: MTLSize(width: 128, height: 1, depth: 1))
