@@ -150,6 +150,9 @@ public final class FastCollisionEngine {
     private let bufStandaloneCounters: MTLBuffer
 
     public private(set) var stepCounter: UInt32 = 0
+    /// Profiling hook (local only): returns encoder to use for the named stage.
+    public var stageHook: ((String, MTLComputeCommandEncoder) -> MTLComputeCommandEncoder)? = nil
+    @inline(__always) private func stage(_ n: String, _ e: MTLComputeCommandEncoder) -> MTLComputeCommandEncoder { stageHook?(n, e) ?? e }
 
     private static func makeBuf<T>(_ device: MTLDevice, _ arr: [T]) -> MTLBuffer {
         let len = max(16, arr.count * MemoryLayout<T>.stride)
@@ -344,7 +347,7 @@ public final class FastCollisionEngine {
     /// Zero-copy GPU encoding directly into the caller's `MTLComputeCommandEncoder`.
     /// `counters` must hold `atomic_uint[0] = vtCount`, `atomic_uint[1] = eeCount`.
     public func encodeDetect(
-        encoder enc: MTLComputeCommandEncoder,
+        encoder encIn: MTLComputeCommandEncoder,
         positions bufPos: MTLBuffer,
         queryRadius: Float? = nil,
         vtPairV: MTLBuffer,
@@ -355,6 +358,7 @@ public final class FastCollisionEngine {
         maxVtPairs overrideMaxVt: Int? = nil,
         maxEePairs overrideMaxEe: Int? = nil
     ) {
+        var enc = encIn
         let v = mesh.vertexCount
         let f = mesh.faceCount
         let e = mesh.edgeCount
@@ -374,6 +378,7 @@ public final class FastCollisionEngine {
             let fTg = (f + 511) / 512
             let eTg = (e + 511) / 512
             let vTg = (v + 511) / 512
+            enc = stage("psoBvh8RefitBothBottom", enc)
             enc.setComputePipelineState(psoBvh8RefitBothBottom)
             enc.setBytes(&bvh8FaceU, length: MemoryLayout<Bvh8Params>.stride, index: 0)
             enc.setBytes(&bvh8EdgeU, length: MemoryLayout<Bvh8Params>.stride, index: 1)
@@ -398,6 +403,7 @@ public final class FastCollisionEngine {
                 let fUpTg = (fIn > 0) ? ((Int(fIn) + 255) / 256) : 0
                 let eUpTg = (eIn > 0) ? ((Int(eIn) + 255) / 256) : 0
                 var up = Bvh8UpperParams(startLevel: startLvl, faceInCount: fIn, edgeInCount: eIn, faceTgCount: UInt32(fUpTg))
+                enc = stage("psoBvh8RefitBothUpper", enc)
                 enc.setComputePipelineState(psoBvh8RefitBothUpper)
                 enc.setBytes(&bvh8FaceU, length: MemoryLayout<Bvh8Params>.stride, index: 0)
                 enc.setBytes(&bvh8EdgeU, length: MemoryLayout<Bvh8Params>.stride, index: 1)
@@ -418,6 +424,7 @@ public final class FastCollisionEngine {
             let qTgSize = 128
             var vtTgCount = UInt32((v + qTgSize - 1) / qTgSize)
             let eeTgCount = (e + qTgSize - 1) / qTgSize
+            enc = stage("psoBvh8QueryBoth", enc)
             enc.setComputePipelineState(psoBvh8QueryBoth)
             enc.setBytes(&bvh8FaceU, length: MemoryLayout<Bvh8Params>.stride, index: 0)
             enc.setBytes(&bvh8EdgeU, length: MemoryLayout<Bvh8Params>.stride, index: 1)
@@ -462,6 +469,8 @@ public final class FastCollisionEngine {
         let eeIn  = ping ? bufEeCandA : bufEeCandB
         let eeOut = ping ? bufEeCandB : bufEeCandA
 
+        enc = stage("psoStClear", enc)
+
         enc.setComputePipelineState(psoStClear)
         enc.setBytes(&stU, length: MemoryLayout<StKnnParams>.stride, index: 0)
         enc.setBuffer(bufFaceHashCount, offset: 0, index: 1)
@@ -478,6 +487,7 @@ public final class FastCollisionEngine {
         enc.memoryBarrier(scope: .buffers)
 
         if doHash != 0 {
+            enc = stage("psoStInsert", enc)
             enc.setComputePipelineState(psoStInsert)
             enc.setBytes(&stU, length: MemoryLayout<StKnnParams>.stride, index: 0)
             enc.setBuffer(bufPos, offset: 0, index: 1)
@@ -492,6 +502,8 @@ public final class FastCollisionEngine {
                                      threadsPerThreadgroup: MTLSize(width: 256, height: 1, depth: 1))
             enc.memoryBarrier(scope: .buffers)
         }
+
+        enc = stage("psoStVt", enc)
 
         enc.setComputePipelineState(psoStVt)
         enc.setBytes(&stU, length: MemoryLayout<StKnnParams>.stride, index: 0)
@@ -510,6 +522,8 @@ public final class FastCollisionEngine {
         enc.dispatchThreadgroups(MTLSize(width: (v + 127) / 128, height: 1, depth: 1),
                                  threadsPerThreadgroup: MTLSize(width: 128, height: 1, depth: 1))
         enc.memoryBarrier(scope: .buffers)
+
+        enc = stage("psoStEe", enc)
 
         enc.setComputePipelineState(psoStEe)
         enc.setBytes(&stU, length: MemoryLayout<StKnnParams>.stride, index: 0)

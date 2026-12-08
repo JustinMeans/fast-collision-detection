@@ -25,6 +25,7 @@ let package = Package(
             name: "fcd-bench",
             dependencies: ["FastCollision"]
         ),
+        .executableTarget(name: "fcd-prof", dependencies: ["FastCollision"]),
     ],
     swiftLanguageVersions: [.v5]
 )
