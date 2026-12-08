@@ -6,7 +6,6 @@ constant uint CAND_STRIDE = 4u;
 constant uint CAND_K = 4u;
 constant uint HASH_SLOTS_VT = 8u;
 constant uint HASH_SLOTS_EE = 8u;
-constant float LOCAL_CREASE_R2 = 0.0024f * 0.0024f;
 
 struct StMetalParams {
     uint vertexCount;
@@ -25,6 +24,7 @@ struct StMetalParams {
     uint enablePatchCull;
     float invCellSizeE;
     uint doHash;            // 1 = rebuild lossy direct-slot hash + sample, 0 = 100% hash-free ST-Prop
+    float creaseRadiusSq;   // 1-ring pairs closer than this still collide (sharp self-folds)
 };
 
 struct EdgeData {
@@ -224,7 +224,7 @@ inline bool isInRing6(uint x, thread const uint* ring6) {
 }
 
 inline void evalFaceCand(
-    uint v, float3 p, thread const uint* ring6, uint f,
+    float creaseR2, uint v, float3 p, thread const uint* ring6, uint f,
     device const float* pos, device const uint* faces,
     thread uint* bestId, thread float* bestD2, thread uint& worstIdx, thread float& worstD2
 ) {
@@ -241,9 +241,9 @@ inline void evalFaceCand(
     float3 gap = max(max(p - triHi, triLo - p), float3(0.0f));
     float gap2 = dot(gap, gap);
     if (gap2 >= worstD2) return;
-    if (isLocal && gap2 > LOCAL_CREASE_R2) return;
+    if (isLocal && gap2 > creaseR2) return;
     float d2 = triangleDistSq(a, b, c, p);
-    if (isLocal && d2 > LOCAL_CREASE_R2) return;
+    if (isLocal && d2 > creaseR2) return;
     if (d2 < worstD2) {
         tryInsertTopK(f, d2, bestId, bestD2, worstIdx, worstD2);
     }
@@ -299,16 +299,16 @@ kernel void st_prop_vt(
             float worstD2 = trackR2;
 
             // 1) Own temporal candidates
-            evalFaceCand(v, p, ring6, own.x, pos, faces, bestId, bestD2, worstIdx, worstD2);
-            evalFaceCand(v, p, ring6, own.y, pos, faces, bestId, bestD2, worstIdx, worstD2);
-            evalFaceCand(v, p, ring6, own.z, pos, faces, bestId, bestD2, worstIdx, worstD2);
-            evalFaceCand(v, p, ring6, own.w, pos, faces, bestId, bestD2, worstIdx, worstD2);
+            evalFaceCand(u.creaseRadiusSq, v, p, ring6, own.x, pos, faces, bestId, bestD2, worstIdx, worstD2);
+            evalFaceCand(u.creaseRadiusSq, v, p, ring6, own.y, pos, faces, bestId, bestD2, worstIdx, worstD2);
+            evalFaceCand(u.creaseRadiusSq, v, p, ring6, own.z, pos, faces, bestId, bestD2, worstIdx, worstD2);
+            evalFaceCand(u.creaseRadiusSq, v, p, ring6, own.w, pos, faces, bestId, bestD2, worstIdx, worstD2);
 
             // 2) Graph-JFA: pull top-2 temporal candidates from 1-ring vertex neighbors
             for (uint k = 0u; k < 6u; k++) {
                 if (nbr0[k] != INVALID_ID) {
-                    evalFaceCand(v, p, ring6, nbr0[k], pos, faces, bestId, bestD2, worstIdx, worstD2);
-                    evalFaceCand(v, p, ring6, vtCandIn[ring6[k] * CAND_STRIDE + 1u], pos, faces, bestId, bestD2, worstIdx, worstD2);
+                    evalFaceCand(u.creaseRadiusSq, v, p, ring6, nbr0[k], pos, faces, bestId, bestD2, worstIdx, worstD2);
+                    evalFaceCand(u.creaseRadiusSq, v, p, ring6, vtCandIn[ring6[k] * CAND_STRIDE + 1u], pos, faces, bestId, bestD2, worstIdx, worstD2);
                 }
             }
 
@@ -325,7 +325,7 @@ kernel void st_prop_vt(
                             cnt = min(cnt, HASH_SLOTS_VT);
                             uint hBase = h * 8u;
                             for (uint s = 0u; s < cnt; s++) {
-                                evalFaceCand(v, p, ring6, faceHashSlots[hBase + s], pos, faces, bestId, bestD2, worstIdx, worstD2);
+                                evalFaceCand(u.creaseRadiusSq, v, p, ring6, faceHashSlots[hBase + s], pos, faces, bestId, bestD2, worstIdx, worstD2);
                             }
                         }
                     }
@@ -341,7 +341,7 @@ kernel void st_prop_vt(
             if (bestF0 != INVALID_ID) {
                 uint aBase = bestF0 * 4u;
                 for (uint k = 0u; k < 3u; k++) {
-                    evalFaceCand(v, p, ring6, faceAdj4[aBase + k], pos, faces, bestId, bestD2, worstIdx, worstD2);
+                    evalFaceCand(u.creaseRadiusSq, v, p, ring6, faceAdj4[aBase + k], pos, faces, bestId, bestD2, worstIdx, worstD2);
                 }
                 for (uint k = 0u; k < CAND_K; k++) {
                     if (bestD2[k] < bestD2[min0]) min0 = k;
@@ -389,7 +389,7 @@ kernel void st_prop_vt(
 }
 
 inline void evalEdgeCand(
-    uint e, uint u0, uint u1, float3 p0, float3 d1, float aLenSq, float invA, float3 loP, float3 hiP,
+    float creaseR2, uint e, uint u0, uint u1, float3 p0, float3 d1, float aLenSq, float invA, float3 loP, float3 hiP,
     thread const uint* adjU0, thread const uint* adjU1, uint oe, bool usePacked,
     device const float* pos, device const uint* edges, device const EdgeData* edgeData,
     thread uint* bestId, thread float* bestD2, thread uint& worstIdx, thread float& worstD2
@@ -418,11 +418,11 @@ inline void evalEdgeCand(
     float gap2 = dot(gap, gap);
     if (gap2 >= worstD2) return;
     bool isLocal = isInRing6(v0, adjU0) || isInRing6(v1, adjU0) || isInRing6(v0, adjU1) || isInRing6(v1, adjU1);
-    if (isLocal && gap2 > LOCAL_CREASE_R2) return;
+    if (isLocal && gap2 > creaseR2) return;
     float eLenSq = dot(d2, d2);
     float invE = (eLenSq > 1.0e-12f) ? (1.0f / eLenSq) : 0.0f;
     float dist2 = closestEdgeEdgeDistSqFast(p0, d1, aLenSq, invA, q0, d2, eLenSq, invE);
-    if (isLocal && dist2 > LOCAL_CREASE_R2) return;
+    if (isLocal && dist2 > creaseR2) return;
     if (dist2 < worstD2) {
         tryInsertTopK(oe, dist2, bestId, bestD2, worstIdx, worstD2);
     }
@@ -498,16 +498,16 @@ kernel void st_prop_ee(
             float worstD2 = trackR2;
 
             // 1) Own temporal candidates
-            evalEdgeCand(e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, own.x, false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
-            evalEdgeCand(e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, own.y, false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
-            evalEdgeCand(e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, own.z, false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
-            evalEdgeCand(e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, own.w, false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
+            evalEdgeCand(u.creaseRadiusSq, e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, own.x, false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
+            evalEdgeCand(u.creaseRadiusSq, e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, own.y, false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
+            evalEdgeCand(u.creaseRadiusSq, e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, own.z, false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
+            evalEdgeCand(u.creaseRadiusSq, e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, own.w, false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
 
             // 2) Graph-JFA: pull top-2 temporal candidates from 6 adjacent edges
             for (uint k = 0u; k < 6u; k++) {
                 if (nbrC[k] != INVALID_ID) {
-                    evalEdgeCand(e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, nbrC[k], false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
-                    evalEdgeCand(e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, eeCandIn[nbrE[k] * CAND_STRIDE + 1u], false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
+                    evalEdgeCand(u.creaseRadiusSq, e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, nbrC[k], false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
+                    evalEdgeCand(u.creaseRadiusSq, e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, eeCandIn[nbrE[k] * CAND_STRIDE + 1u], false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
                 }
             }
 
@@ -522,9 +522,9 @@ kernel void st_prop_ee(
                 }
                 if (dup) continue;
                 uint feBase = f * 3u;
-                evalEdgeCand(e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, faceEdges[feBase + 0u], false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
-                evalEdgeCand(e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, faceEdges[feBase + 1u], false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
-                evalEdgeCand(e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, faceEdges[feBase + 2u], false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
+                evalEdgeCand(u.creaseRadiusSq, e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, faceEdges[feBase + 0u], false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
+                evalEdgeCand(u.creaseRadiusSq, e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, faceEdges[feBase + 1u], false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
+                evalEdgeCand(u.creaseRadiusSq, e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, faceEdges[feBase + 2u], false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
             }
 
             // 4) Post-JFA 1-ring edge expansion around closest edge
@@ -538,7 +538,7 @@ kernel void st_prop_ee(
                 for (uint k = 0u; k < 4u; k++) {
                     uint ne = edgeAdj8[sBase + k];
                     if (ne == INVALID_ID) break;
-                    evalEdgeCand(e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, ne, false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
+                    evalEdgeCand(u.creaseRadiusSq, e, u0, u1, p0, d1, aLenSq, invA, loP, hiP, adjU0, adjU1, ne, false, pos, edges, edgeData, bestId, bestD2, worstIdx, worstD2);
                 }
                 for (uint k = 0u; k < CAND_K; k++) {
                     if (bestD2[k] < bestD2[min0]) min0 = k;

@@ -18,6 +18,9 @@ public struct CollisionConfig {
     public var hashStride: Int
     /// BVH8: refit + query every N steps (1 = exact every step, 2 = 2-step amortized).
     public var bvhStride: Int
+    /// ST-kNN: 1-ring (topologically adjacent) pairs closer than this still collide, so sharp
+    /// self-folds are detected. In mesh units; scale it with the mesh (e.g. cloth thickness).
+    public var creaseRadius: Float
 
     public init(
         backend: CollisionBackend = .stKnn,
@@ -25,7 +28,8 @@ public struct CollisionConfig {
         maxVtPairs: Int = 0,
         maxEePairs: Int = 0,
         hashStride: Int = 2,
-        bvhStride: Int = 1
+        bvhStride: Int = 1,
+        creaseRadius: Float = 0.0024
     ) {
         self.backend = backend
         self.queryRadius = queryRadius
@@ -33,6 +37,7 @@ public struct CollisionConfig {
         self.maxEePairs = maxEePairs
         self.hashStride = hashStride
         self.bvhStride = bvhStride
+        self.creaseRadius = creaseRadius
     }
 }
 
@@ -61,6 +66,7 @@ private struct StKnnParams {
     var enablePatchCull: UInt32 = 0
     var invCellSizeE: Float = 1.0 / 0.02
     var doHash: UInt32 = 1
+    var creaseRadiusSq: Float = 0.0024 * 0.0024
 }
 
 private struct Bvh8Params {
@@ -238,6 +244,7 @@ public final class FastCollisionEngine {
         stU.hashBuckets = hb
         stU.hashMask = hb - 1
         stU.queryRadius = config.queryRadius
+        stU.creaseRadiusSq = config.creaseRadius * config.creaseRadius
         stU.localRestRadius = max(mesh.avgEdgeLen * 1.4, config.queryRadius * 1.5)
         stU.invCellSize = 1.0 / max(config.queryRadius * 2.0, mesh.avgEdgeLen * 1.5)
         stU.invCellSizeE = 1.0 / max(config.queryRadius * 2.0, mesh.avgEdgeLen * 2.0)
@@ -454,6 +461,7 @@ public final class FastCollisionEngine {
         stU.invCellSize = 1.0 / max(qR * 2.0, mesh.avgEdgeLen * 1.5)
         stU.invCellSizeE = 1.0 / max(qR * 2.0, mesh.avgEdgeLen * 2.0)
         stU.doHash = doHash
+        stU.creaseRadiusSq = config.creaseRadius * config.creaseRadius
         stepCounter &+= 1
 
         let ping = (curDetect & 1) == 0
