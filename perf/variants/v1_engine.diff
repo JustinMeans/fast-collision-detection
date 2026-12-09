@@ -1,0 +1,77 @@
+diff --git a/Sources/FastCollision/FastCollisionEngine.swift b/Sources/FastCollision/FastCollisionEngine.swift
+index b01d6d3..553bc9c 100644
+--- a/Sources/FastCollision/FastCollisionEngine.swift
++++ b/Sources/FastCollision/FastCollisionEngine.swift
+@@ -111,6 +111,9 @@ public final class FastCollisionEngine {
+     private let bufFaceAdj4: MTLBuffer
+     private let bufFaceEdges: MTLBuffer
+     private let bufEdgeAdj8: MTLBuffer
++    private let bufFaces4: MTLBuffer
++    private let bufFaceEdges4: MTLBuffer
++    private let bufStPos4: MTLBuffer
+ 
+     // ST-kNN state buffers
+     private let hashBuckets: UInt32
+@@ -217,6 +220,15 @@ public final class FastCollisionEngine {
+         bufFaceAdj4   = Self.makeBuf(device, mesh.faceAdj4)
+         bufFaceEdges  = Self.makeBuf(device, mesh.faceEdges)
+         bufEdgeAdj8   = Self.makeBuf(device, mesh.edgeAdj8)
++        var faces4 = [SIMD4<UInt32>](repeating: SIMD4<UInt32>(repeating: UInt32.max), count: max(1, f))
++        var faceEdges4 = faces4
++        for i in 0..<f {
++            faces4[i] = SIMD4<UInt32>(mesh.faces[i * 3], mesh.faces[i * 3 + 1], mesh.faces[i * 3 + 2], 0)
++            faceEdges4[i] = SIMD4<UInt32>(mesh.faceEdges[i * 3], mesh.faceEdges[i * 3 + 1], mesh.faceEdges[i * 3 + 2], UInt32.max)
++        }
++        bufFaces4     = Self.makeBuf(device, faces4)
++        bufFaceEdges4 = Self.makeBuf(device, faceEdges4)
++        bufStPos4     = Self.makeZeroBuf(device, max(1, v) * 16)
+ 
+         // ST-kNN buffers
+         var hb: UInt32 = 16384
+@@ -476,14 +488,11 @@ public final class FastCollisionEngine {
+         enc.setBuffer(bufFaceHashCount, offset: 0, index: 1)
+         enc.setBuffer(bufEdgeHashCount, offset: 0, index: 2)
+         enc.setBuffer(counters, offset: 0, index: 3)
+-        if doHash != 0 {
+-            let clearThreads = (Int(hashBuckets) + 3) / 4
+-            enc.dispatchThreadgroups(MTLSize(width: (clearThreads + 255) / 256, height: 1, depth: 1),
+-                                     threadsPerThreadgroup: MTLSize(width: 256, height: 1, depth: 1))
+-        } else {
+-            enc.dispatchThreadgroups(MTLSize(width: 1, height: 1, depth: 1),
+-                                     threadsPerThreadgroup: MTLSize(width: 32, height: 1, depth: 1))
+-        }
++        enc.setBuffer(bufPos, offset: 0, index: 4)
++        enc.setBuffer(bufStPos4, offset: 0, index: 5)
++        let clearThreads = max(v, doHash != 0 ? (Int(hashBuckets) + 3) / 4 : 1)
++        enc.dispatchThreadgroups(MTLSize(width: (clearThreads + 255) / 256, height: 1, depth: 1),
++                                 threadsPerThreadgroup: MTLSize(width: 256, height: 1, depth: 1))
+         enc.memoryBarrier(scope: .buffers)
+ 
+         if doHash != 0 {
+@@ -498,6 +507,8 @@ public final class FastCollisionEngine {
+             enc.setBuffer(bufEdgeHashCount, offset: 0, index: 6)
+             enc.setBuffer(bufEdgeHashSlots, offset: 0, index: 7)
+             enc.setBuffer(bufStEdgeData, offset: 0, index: 8)
++            enc.setBuffer(bufStPos4, offset: 0, index: 9)
++            enc.setBuffer(bufFaces4, offset: 0, index: 10)
+             enc.dispatchThreadgroups(MTLSize(width: (f + 255) / 256, height: 1, depth: 1),
+                                      threadsPerThreadgroup: MTLSize(width: 256, height: 1, depth: 1))
+             enc.memoryBarrier(scope: .buffers)
+@@ -519,6 +530,8 @@ public final class FastCollisionEngine {
+         enc.setBuffer(vtPairV, offset: 0, index: 10)
+         enc.setBuffer(vtPairF, offset: 0, index: 11)
+         enc.setBuffer(bufRestPos, offset: 0, index: 12)
++        enc.setBuffer(bufStPos4, offset: 0, index: 13)
++        enc.setBuffer(bufFaces4, offset: 0, index: 14)
+         enc.dispatchThreadgroups(MTLSize(width: (v + 127) / 128, height: 1, depth: 1),
+                                  threadsPerThreadgroup: MTLSize(width: 128, height: 1, depth: 1))
+         enc.memoryBarrier(scope: .buffers)
+@@ -539,6 +552,8 @@ public final class FastCollisionEngine {
+         enc.setBuffer(eePair1, offset: 0, index: 10)
+         enc.setBuffer(bufVertGraph8, offset: 0, index: 11)
+         enc.setBuffer(bufStEdgeData, offset: 0, index: 12)
++        enc.setBuffer(bufStPos4, offset: 0, index: 13)
++        enc.setBuffer(bufFaceEdges4, offset: 0, index: 14)
+         enc.dispatchThreadgroups(MTLSize(width: (e + 127) / 128, height: 1, depth: 1),
+                                  threadsPerThreadgroup: MTLSize(width: 128, height: 1, depth: 1))
+     }

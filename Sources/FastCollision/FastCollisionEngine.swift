@@ -114,11 +114,14 @@ public final class FastCollisionEngine {
 
     // ST-kNN state buffers
     private let hashBuckets: UInt32
+    private var stPrep = true
     private let bufFaceHashCount: MTLBuffer
     private let bufFaceHashSlots: MTLBuffer
     private let bufEdgeHashCount: MTLBuffer
     private let bufEdgeHashSlots: MTLBuffer
     private let bufStEdgeData: MTLBuffer
+    private let bufStTriData: MTLBuffer
+    private let bufFaceEdges4: MTLBuffer
     private let bufVtCandA: MTLBuffer
     private let bufVtCandB: MTLBuffer
     private let bufEeCandA: MTLBuffer
@@ -136,6 +139,8 @@ public final class FastCollisionEngine {
     private let bufBvh8FaceNodes: MTLBuffer
     private let bufBvh8EdgeNodes: MTLBuffer
     private let bufBvh8Pos4: MTLBuffer
+    private let bufBvh8LeafTris: MTLBuffer
+    private let bufBvh8LeafEdges: MTLBuffer
     private let bufBvh8FaceScratchA: MTLBuffer
     private let bufBvh8FaceScratchB: MTLBuffer
     private let bufBvh8EdgeScratchA: MTLBuffer
@@ -189,12 +194,20 @@ public final class FastCollisionEngine {
               let bvhUrl = Bundle.module.url(forResource: "Bvh8", withExtension: "metal") else {
             throw NSError(domain: "FastCollision", code: 1, userInfo: [NSLocalizedDescriptionKey: "Missing bundled Metal shaders"])
         }
-        let stSrc = try String(contentsOf: stUrl, encoding: .utf8)
-        let bvhSrc = try String(contentsOf: bvhUrl, encoding: .utf8)
+        var stSrc = try String(contentsOf: stUrl, encoding: .utf8)
+        if let o = ProcessInfo.processInfo.environment["FCD_STKNN_SRC"], !o.isEmpty { stSrc = try String(contentsOfFile: o, encoding: .utf8) }
+        stPrep = stSrc.contains("struct TriData")
+        var bvhSrc = try String(contentsOf: bvhUrl, encoding: .utf8)
+        if let o = ProcessInfo.processInfo.environment["FCD_BVH_SRC"], !o.isEmpty { bvhSrc = try String(contentsOfFile: o, encoding: .utf8) }
 
         let opts = MTLCompileOptions()
         opts.languageVersion = .version3_0
         if #available(macOS 15.0, *) { opts.mathMode = .fast } else { opts.fastMathEnabled = true }
+        if let m = ProcessInfo.processInfo.environment["FCD_MACROS"], !m.isEmpty {
+            var d = [String: NSObject]()
+            for kv in m.split(separator: ",") { d[String(kv)] = NSNumber(value: 1) }
+            opts.preprocessorMacros = d
+        }
 
         let stLib = try device.makeLibrary(source: stSrc, options: opts)
         let bvhLib = try device.makeLibrary(source: bvhSrc, options: opts)
@@ -228,6 +241,12 @@ public final class FastCollisionEngine {
         bufEdgeHashCount = Self.makeZeroBuf(device, Int(hb) * 4)
         bufEdgeHashSlots = Self.makeZeroBuf(device, Int(hb) * 8 * 4)
         bufStEdgeData    = Self.makeZeroBuf(device, max(1, e) * 32)
+        bufStTriData     = Self.makeZeroBuf(device, max(1, f) * 48)
+        var faceEdges4 = [SIMD4<UInt32>](repeating: SIMD4<UInt32>(repeating: UInt32.max), count: max(1, f))
+        for i in 0..<f {
+            faceEdges4[i] = SIMD4<UInt32>(mesh.faceEdges[i * 3], mesh.faceEdges[i * 3 + 1], mesh.faceEdges[i * 3 + 2], UInt32.max)
+        }
+        bufFaceEdges4    = Self.makeBuf(device, faceEdges4)
         bufVtCandA       = Self.makeBuf(device, [UInt32](repeating: UInt32.max, count: max(1, v * 4)))
         bufVtCandB       = Self.makeBuf(device, [UInt32](repeating: UInt32.max, count: max(1, v * 4)))
         bufEeCandA       = Self.makeBuf(device, [UInt32](repeating: UInt32.max, count: max(1, e * 4)))
@@ -319,6 +338,8 @@ public final class FastCollisionEngine {
         bufBvh8FaceNodes    = Self.makeZeroBuf(device, max(1, fTotal) * 96)
         bufBvh8EdgeNodes    = Self.makeZeroBuf(device, max(1, eTotal) * 96)
         bufBvh8Pos4         = Self.makeZeroBuf(device, max(1, v) * 16)
+        bufBvh8LeafTris     = Self.makeZeroBuf(device, max(1, f) * 48)
+        bufBvh8LeafEdges    = Self.makeZeroBuf(device, max(1, e) * 32)
         bufBvh8FaceScratchA = Self.makeZeroBuf(device, max(1, (f + 511) / 512) * 32)
         bufBvh8FaceScratchB = Self.makeZeroBuf(device, max(1, ((f + 511) / 512 + 255) / 256) * 32)
         bufBvh8EdgeScratchA = Self.makeZeroBuf(device, max(1, (e + 511) / 512) * 32)
@@ -391,6 +412,8 @@ public final class FastCollisionEngine {
             enc.setBuffer(bufBvh8EdgeScratchA, offset: 0, index: 8)
             enc.setBuffer(bufBvh8Pos4, offset: 0, index: 9)
             enc.setBuffer(counters, offset: 0, index: 10)
+            enc.setBuffer(bufBvh8LeafTris, offset: 0, index: 11)
+            enc.setBuffer(bufBvh8LeafEdges, offset: 0, index: 12)
             enc.dispatchThreadgroups(MTLSize(width: fTg + eTg + vTg, height: 1, depth: 1),
                                      threadsPerThreadgroup: MTLSize(width: 512, height: 1, depth: 1))
             enc.memoryBarrier(scope: .buffers)
@@ -441,6 +464,8 @@ public final class FastCollisionEngine {
             enc.setBuffer(eePair0, offset: 0, index: 12)
             enc.setBuffer(eePair1, offset: 0, index: 13)
             enc.setBuffer(bufVertAdj8, offset: 0, index: 14)
+            enc.setBuffer(bufBvh8LeafTris, offset: 0, index: 15)
+            enc.setBuffer(bufBvh8LeafEdges, offset: 0, index: 16)
             enc.dispatchThreadgroups(MTLSize(width: Int(vtTgCount) + eeTgCount, height: 1, depth: 1),
                                      threadsPerThreadgroup: MTLSize(width: qTgSize, height: 1, depth: 1))
             return
@@ -476,8 +501,13 @@ public final class FastCollisionEngine {
         enc.setBuffer(bufFaceHashCount, offset: 0, index: 1)
         enc.setBuffer(bufEdgeHashCount, offset: 0, index: 2)
         enc.setBuffer(counters, offset: 0, index: 3)
-        if doHash != 0 {
-            let clearThreads = (Int(hashBuckets) + 3) / 4
+        enc.setBuffer(bufPos, offset: 0, index: 4)
+        enc.setBuffer(bufFaces, offset: 0, index: 5)
+        enc.setBuffer(bufEdges, offset: 0, index: 6)
+        enc.setBuffer(bufStEdgeData, offset: 0, index: 7)
+        enc.setBuffer(bufStTriData, offset: 0, index: 8)
+        if stPrep || doHash != 0 {
+            let clearThreads = max(stPrep ? max(e, f) : 1, doHash != 0 ? (Int(hashBuckets) + 3) / 4 : 1)
             enc.dispatchThreadgroups(MTLSize(width: (clearThreads + 255) / 256, height: 1, depth: 1),
                                      threadsPerThreadgroup: MTLSize(width: 256, height: 1, depth: 1))
         } else {
@@ -498,6 +528,7 @@ public final class FastCollisionEngine {
             enc.setBuffer(bufEdgeHashCount, offset: 0, index: 6)
             enc.setBuffer(bufEdgeHashSlots, offset: 0, index: 7)
             enc.setBuffer(bufStEdgeData, offset: 0, index: 8)
+            enc.setBuffer(bufStTriData, offset: 0, index: 9)
             enc.dispatchThreadgroups(MTLSize(width: (f + 255) / 256, height: 1, depth: 1),
                                      threadsPerThreadgroup: MTLSize(width: 256, height: 1, depth: 1))
             enc.memoryBarrier(scope: .buffers)
@@ -519,9 +550,11 @@ public final class FastCollisionEngine {
         enc.setBuffer(vtPairV, offset: 0, index: 10)
         enc.setBuffer(vtPairF, offset: 0, index: 11)
         enc.setBuffer(bufRestPos, offset: 0, index: 12)
+        enc.setBuffer(bufStTriData, offset: 0, index: 13)
         enc.dispatchThreadgroups(MTLSize(width: (v + 127) / 128, height: 1, depth: 1),
                                  threadsPerThreadgroup: MTLSize(width: 128, height: 1, depth: 1))
-        enc.memoryBarrier(scope: .buffers)
+        let eeLag = ProcessInfo.processInfo.environment["FCD_EE_LAG"] != nil
+        if !eeLag { enc.memoryBarrier(scope: .buffers) }
 
         enc = stage("psoStEe", enc)
 
@@ -530,7 +563,7 @@ public final class FastCollisionEngine {
         enc.setBuffer(bufPos, offset: 0, index: 1)
         enc.setBuffer(bufEdges, offset: 0, index: 2)
         enc.setBuffer(bufEdgeAdj8, offset: 0, index: 3)
-        enc.setBuffer(vtOut, offset: 0, index: 4)
+        enc.setBuffer(eeLag ? vtIn : vtOut, offset: 0, index: 4)
         enc.setBuffer(bufFaceEdges, offset: 0, index: 5)
         enc.setBuffer(eeIn, offset: 0, index: 6)
         enc.setBuffer(eeOut, offset: 0, index: 7)
@@ -539,6 +572,7 @@ public final class FastCollisionEngine {
         enc.setBuffer(eePair1, offset: 0, index: 10)
         enc.setBuffer(bufVertGraph8, offset: 0, index: 11)
         enc.setBuffer(bufStEdgeData, offset: 0, index: 12)
+        enc.setBuffer(bufFaceEdges4, offset: 0, index: 13)
         enc.dispatchThreadgroups(MTLSize(width: (e + 127) / 128, height: 1, depth: 1),
                                  threadsPerThreadgroup: MTLSize(width: 128, height: 1, depth: 1))
     }

@@ -1,0 +1,200 @@
+base|1|
+base|1|bvh8 s=1 whole(1 enc) med 0.1651 ms [min 0.1431 max 3.4753] | split-sum med 0.5252 | Bvh8QueryBoth 0.2507 (n=25) Bvh8RefitBothBottom 0.1595 (n=25) Bvh8RefitBothUpper 0.1099 (n=25)
+base|1|st-knn s=2 whole(1 enc) med 0.2382 ms [min 0.0584 max 4.0775] | split-sum med 0.0655 | StClear 0.0022 (n=25) StEe 0.0411 (n=25) StInsert 0.0042 (n=12) StVt 0.0174 (n=25)
+base|1|st-knn s=1 whole(1 enc) med 0.0905 ms [min 0.0848 max 0.1813] | split-sum med 0.0926 | StClear 0.0023 (n=25) StEe 0.0410 (n=25) StInsert 0.0042 (n=25) StVt 0.0457 (n=25)
+base|1|
+base|1|bvh8 s=1 whole(1 enc) med 0.1139 ms [min 0.0474 max 0.1329] | split-sum med 0.1103 | Bvh8QueryBoth 0.0951 (n=25) Bvh8RefitBothBottom 0.0092 (n=25) Bvh8RefitBothUpper 0.0062 (n=25)
+base|1|st-knn s=2 whole(1 enc) med 0.1029 ms [min 0.0096 max 5.1293] | split-sum med 0.4671 | StClear 0.0527 (n=25) StEe 0.0650 (n=25) StInsert 0.0565 (n=12) StVt 0.1491 (n=25)
+base|1|st-knn s=1 whole(1 enc) med 0.1965 ms [min 0.0431 max 3.8018] | split-sum med 0.0915 | StClear 0.0025 (n=25) StEe 0.0410 (n=25) StInsert 0.0043 (n=25) StVt 0.0439 (n=25)
+base|1|
+base|1|bvh8 s=1 whole(1 enc) med 0.1741 ms [min 0.1614 max 0.2165] | split-sum med 0.1726 | Bvh8QueryBoth 0.1553 (n=25) Bvh8RefitBothBottom 0.0102 (n=25) Bvh8RefitBothUpper 0.0072 (n=25)
+base|1|st-knn s=2 whole(1 enc) med 0.0850 ms [min 0.0618 max 0.1209] | split-sum med 0.0951 | StClear 0.0023 (n=25) StEe 0.0673 (n=25) StInsert 0.0041 (n=12) StVt 0.0248 (n=25)
+base|1|st-knn s=1 whole(1 enc) med 0.1485 ms [min 0.0885 max 2.1937] | split-sum med 0.4231 | StClear 0.0797 (n=25) StEe 0.1288 (n=25) StInsert 0.0804 (n=25) StVt 0.1107 (n=25)
+base|1|
+base|1|bvh8 s=1 whole(1 enc) med 0.1391 ms [min 0.1304 max 0.1734] | split-sum med 0.1390 | Bvh8QueryBoth 0.1213 (n=25) Bvh8RefitBothBottom 0.0101 (n=25) Bvh8RefitBothUpper 0.0074 (n=25)
+base|1|st-knn s=2 whole(1 enc) med 0.0952 ms [min 0.0570 max 0.1237] | split-sum med 0.0713 | StClear 0.0021 (n=25) StEe 0.0441 (n=25) StInsert 0.0042 (n=12) StVt 0.0213 (n=25)
+base|1|st-knn s=1 whole(1 enc) med 0.2130 ms [min 0.0974 max 4.6110] | split-sum med 0.1514 | StClear 0.0025 (n=25) StEe 0.0777 (n=25) StInsert 0.0045 (n=25) StVt 0.0645 (n=25)
+base|1|
+base|1|bvh8 s=1 whole(1 enc) med 0.9382 ms [min 0.6321 max 6.8439] | split-sum med 0.9096 | Bvh8QueryBoth 0.7453 (n=20) Bvh8RefitBothBottom 0.1296 (n=20) Bvh8RefitBothUpper 0.0176 (n=20)
+base|1|st-knn s=2 whole(1 enc) med 0.2475 ms [min 0.1694 max 0.3173] | split-sum med 0.2390 | StClear 0.0024 (n=20) StEe 0.1568 (n=20) StInsert 0.0065 (n=10) StVt 0.0902 (n=20)
+base|1|st-knn s=1 whole(1 enc) med 0.7198 ms [min 0.2607 max 1.8527] | split-sum med 0.3703 | StClear 0.0131 (n=20) StEe 0.1757 (n=20) StInsert 0.0190 (n=20) StVt 0.1440 (n=20)
+v2|1|
+v2|1|bvh8 s=1 whole(1 enc) med 0.1205 ms [min 0.1092 max 0.1598] | split-sum med 0.1196 | Bvh8QueryBoth 0.1045 (n=25) Bvh8RefitBothBottom 0.0089 (n=25) Bvh8RefitBothUpper 0.0063 (n=25)
+v2|1|st-knn s=2 whole(1 enc) med 0.4328 ms [min 0.0685 max 3.4293] | split-sum med 0.3390 | StClear 0.0817 (n=25) StEe 0.0936 (n=25) StInsert 0.0805 (n=12) StVt 0.0825 (n=25)
+v2|1|st-knn s=1 whole(1 enc) med 0.0851 ms [min 0.0747 max 0.1205] | split-sum med 0.0852 | StClear 0.0047 (n=25) StEe 0.0372 (n=25) StInsert 0.0040 (n=25) StVt 0.0396 (n=25)
+v2|1|
+v2|1|bvh8 s=1 whole(1 enc) med 0.1093 ms [min 0.0472 max 0.1379] | split-sum med 0.1134 | Bvh8QueryBoth 0.0962 (n=25) Bvh8RefitBothBottom 0.0089 (n=25) Bvh8RefitBothUpper 0.0062 (n=25)
+v2|1|st-knn s=2 whole(1 enc) med 0.0787 ms [min 0.0123 max 4.2079] | split-sum med 0.3567 | StClear 0.0520 (n=25) StEe 0.0512 (n=25) StInsert 0.0426 (n=12) StVt 0.0864 (n=25)
+v2|1|st-knn s=1 whole(1 enc) med 0.1460 ms [min 0.0380 max 1.4965] | split-sum med 0.1640 | StClear 0.0156 (n=25) StEe 0.0455 (n=25) StInsert 0.0127 (n=25) StVt 0.0582 (n=25)
+v2|1|
+v2|1|bvh8 s=1 whole(1 enc) med 0.1721 ms [min 0.1556 max 0.2208] | split-sum med 0.1694 | Bvh8QueryBoth 0.1513 (n=25) Bvh8RefitBothBottom 0.0106 (n=25) Bvh8RefitBothUpper 0.0072 (n=25)
+v2|1|st-knn s=2 whole(1 enc) med 0.0776 ms [min 0.0577 max 0.1185] | split-sum med 0.0662 | StClear 0.0047 (n=25) StEe 0.0421 (n=25) StInsert 0.0039 (n=12) StVt 0.0175 (n=25)
+v2|1|st-knn s=1 whole(1 enc) med 0.1028 ms [min 0.0755 max 0.1230] | split-sum med 1.0616 | StClear 0.0930 (n=25) StEe 0.1145 (n=25) StInsert 0.0680 (n=25) StVt 0.4296 (n=25)
+v2|1|
+v2|1|bvh8 s=1 whole(1 enc) med 0.2151 ms [min 0.1348 max 1.0484] | split-sum med 0.1409 | Bvh8QueryBoth 0.1236 (n=25) Bvh8RefitBothBottom 0.0103 (n=25) Bvh8RefitBothUpper 0.0072 (n=25)
+v2|1|st-knn s=2 whole(1 enc) med 0.0830 ms [min 0.0523 max 0.1262] | split-sum med 0.0597 | StClear 0.0045 (n=25) StEe 0.0380 (n=25) StInsert 0.0040 (n=12) StVt 0.0152 (n=25)
+v2|1|st-knn s=1 whole(1 enc) med 0.0851 ms [min 0.0814 max 0.0899] | split-sum med 0.0872 | StClear 0.0045 (n=25) StEe 0.0368 (n=25) StInsert 0.0040 (n=25) StVt 0.0418 (n=25)
+v2|1|
+v2|1|bvh8 s=1 whole(1 enc) med 0.6210 ms [min 0.5853 max 0.6840] | split-sum med 0.6483 | Bvh8QueryBoth 0.6246 (n=20) Bvh8RefitBothBottom 0.0152 (n=20) Bvh8RefitBothUpper 0.0088 (n=20)
+v2|1|st-knn s=2 whole(1 enc) med 0.4511 ms [min 0.1802 max 2.2502] | split-sum med 0.3168 | StClear 0.0215 (n=20) StEe 0.1591 (n=20) StInsert 0.0181 (n=10) StVt 0.1130 (n=20)
+v2|1|st-knn s=1 whole(1 enc) med 0.2575 ms [min 0.2345 max 0.3063] | split-sum med 0.3352 | StClear 0.0098 (n=20) StEe 0.2021 (n=20) StInsert 0.0067 (n=20) StVt 0.1167 (n=20)
+base|2|
+base|2|bvh8 s=1 whole(1 enc) med 0.1240 ms [min 0.1077 max 0.2039] | split-sum med 0.1563 | Bvh8QueryBoth 0.1407 (n=25) Bvh8RefitBothBottom 0.0092 (n=25) Bvh8RefitBothUpper 0.0063 (n=25)
+base|2|st-knn s=2 whole(1 enc) med 0.2138 ms [min 0.0598 max 2.8327] | split-sum med 0.3402 | StClear 0.0762 (n=25) StEe 0.1201 (n=25) StInsert 0.0872 (n=12) StVt 0.1042 (n=25)
+base|2|st-knn s=1 whole(1 enc) med 0.0900 ms [min 0.0822 max 0.3965] | split-sum med 0.0930 | StClear 0.0024 (n=25) StEe 0.0408 (n=25) StInsert 0.0042 (n=25) StVt 0.0454 (n=25)
+base|2|
+base|2|bvh8 s=1 whole(1 enc) med 0.1106 ms [min 0.0496 max 0.1681] | split-sum med 0.1152 | Bvh8QueryBoth 0.0994 (n=25) Bvh8RefitBothBottom 0.0093 (n=25) Bvh8RefitBothUpper 0.0063 (n=25)
+base|2|st-knn s=2 whole(1 enc) med 0.0774 ms [min 0.0097 max 0.1225] | split-sum med 0.2088 | StClear 0.0023 (n=25) StEe 0.0580 (n=25) StInsert 0.0044 (n=12) StVt 0.0725 (n=25)
+base|2|st-knn s=1 whole(1 enc) med 0.1936 ms [min 0.0394 max 1.7320] | split-sum med 0.1751 | StClear 0.0112 (n=25) StEe 0.0607 (n=25) StInsert 0.0121 (n=25) StVt 0.0837 (n=25)
+base|2|
+base|2|bvh8 s=1 whole(1 enc) med 0.1723 ms [min 0.1577 max 0.2229] | split-sum med 0.1753 | Bvh8QueryBoth 0.1575 (n=25) Bvh8RefitBothBottom 0.0102 (n=25) Bvh8RefitBothUpper 0.0071 (n=25)
+base|2|st-knn s=2 whole(1 enc) med 0.0765 ms [min 0.0565 max 0.1191] | split-sum med 0.0904 | StClear 0.0022 (n=25) StEe 0.0652 (n=25) StInsert 0.0041 (n=12) StVt 0.0209 (n=25)
+base|2|st-knn s=1 whole(1 enc) med 0.1935 ms [min 0.0842 max 3.6680] | split-sum med 0.4295 | StClear 0.0744 (n=25) StEe 0.1606 (n=25) StInsert 0.0537 (n=25) StVt 0.1136 (n=25)
+base|2|
+base|2|bvh8 s=1 whole(1 enc) med 0.1314 ms [min 0.1217 max 0.1391] | split-sum med 0.1325 | Bvh8QueryBoth 0.1150 (n=25) Bvh8RefitBothBottom 0.0101 (n=25) Bvh8RefitBothUpper 0.0073 (n=25)
+base|2|st-knn s=2 whole(1 enc) med 0.0855 ms [min 0.0541 max 0.1267] | split-sum med 0.0640 | StClear 0.0020 (n=25) StEe 0.0424 (n=25) StInsert 0.0042 (n=12) StVt 0.0168 (n=25)
+base|2|st-knn s=1 whole(1 enc) med 0.0925 ms [min 0.0861 max 0.1198] | split-sum med 0.1214 | StClear 0.0023 (n=25) StEe 0.0615 (n=25) StInsert 0.0042 (n=25) StVt 0.0540 (n=25)
+base|2|
+base|2|bvh8 s=1 whole(1 enc) med 0.6153 ms [min 0.5489 max 0.6862] | split-sum med 0.7111 | Bvh8QueryBoth 0.6804 (n=20) Bvh8RefitBothBottom 0.0174 (n=20) Bvh8RefitBothUpper 0.0077 (n=20)
+base|2|st-knn s=2 whole(1 enc) med 0.4062 ms [min 0.1950 max 2.9981] | split-sum med 0.2477 | StClear 0.0027 (n=20) StEe 0.1499 (n=20) StInsert 0.0066 (n=10) StVt 0.0961 (n=20)
+base|2|st-knn s=1 whole(1 enc) med 0.3452 ms [min 0.2522 max 0.3775] | split-sum med 1.6074 | StClear 0.2182 (n=20) StEe 0.4911 (n=20) StInsert 0.2442 (n=20) StVt 0.4034 (n=20)
+v2|2|
+v2|2|bvh8 s=1 whole(1 enc) med 0.1237 ms [min 0.1110 max 0.1872] | split-sum med 0.1254 | Bvh8QueryBoth 0.1080 (n=25) Bvh8RefitBothBottom 0.0101 (n=25) Bvh8RefitBothUpper 0.0073 (n=25)
+v2|2|st-knn s=2 whole(1 enc) med 0.0594 ms [min 0.0515 max 0.0949] | split-sum med 0.0612 | StClear 0.0047 (n=25) StEe 0.0376 (n=25) StInsert 0.0039 (n=12) StVt 0.0155 (n=25)
+v2|2|st-knn s=1 whole(1 enc) med 0.1086 ms [min 0.0852 max 6.4219] | split-sum med 0.4616 | StClear 0.0831 (n=25) StEe 0.0632 (n=25) StInsert 0.0161 (n=25) StVt 0.0685 (n=25)
+v2|2|
+v2|2|bvh8 s=1 whole(1 enc) med 0.1536 ms [min 0.0644 max 2.8277] | split-sum med 0.1172 | Bvh8QueryBoth 0.1003 (n=25) Bvh8RefitBothBottom 0.0100 (n=25) Bvh8RefitBothUpper 0.0069 (n=25)
+v2|2|st-knn s=2 whole(1 enc) med 0.0578 ms [min 0.0120 max 0.0855] | split-sum med 0.0588 | StClear 0.0047 (n=25) StEe 0.0367 (n=25) StInsert 0.0040 (n=12) StVt 0.0166 (n=25)
+v2|2|st-knn s=1 whole(1 enc) med 0.0807 ms [min 0.0327 max 0.1054] | split-sum med 0.0792 | StClear 0.0047 (n=25) StEe 0.0349 (n=25) StInsert 0.0039 (n=25) StVt 0.0356 (n=25)
+v2|2|
+v2|2|bvh8 s=1 whole(1 enc) med 0.5801 ms [min 0.1745 max 4.5159] | split-sum med 0.4474 | Bvh8QueryBoth 0.2172 (n=25) Bvh8RefitBothBottom 0.1134 (n=25) Bvh8RefitBothUpper 0.0610 (n=25)
+v2|2|st-knn s=2 whole(1 enc) med 0.0625 ms [min 0.0592 max 0.0836] | split-sum med 0.0775 | StClear 0.0047 (n=25) StEe 0.0413 (n=25) StInsert 0.0039 (n=12) StVt 0.0226 (n=25)
+v2|2|st-knn s=1 whole(1 enc) med 0.0802 ms [min 0.0754 max 0.0825] | split-sum med 0.0811 | StClear 0.0047 (n=25) StEe 0.0407 (n=25) StInsert 0.0039 (n=25) StVt 0.0320 (n=25)
+v2|2|
+v2|2|bvh8 s=1 whole(1 enc) med 0.1322 ms [min 0.1199 max 0.2086] | split-sum med 0.1720 | Bvh8QueryBoth 0.1566 (n=25) Bvh8RefitBothBottom 0.0087 (n=25) Bvh8RefitBothUpper 0.0061 (n=25)
+v2|2|st-knn s=2 whole(1 enc) med 0.1317 ms [min 0.0545 max 2.5537] | split-sum med 0.3168 | StClear 0.0750 (n=25) StEe 0.1220 (n=25) StInsert 0.0755 (n=12) StVt 0.0801 (n=25)
+v2|2|st-knn s=1 whole(1 enc) med 0.0902 ms [min 0.0822 max 0.4139] | split-sum med 0.0902 | StClear 0.0045 (n=25) StEe 0.0384 (n=25) StInsert 0.0039 (n=25) StVt 0.0435 (n=25)
+v2|2|
+v2|2|bvh8 s=1 whole(1 enc) med 0.8194 ms [min 0.6150 max 1.9364] | split-sum med 0.6168 | Bvh8QueryBoth 0.5931 (n=20) Bvh8RefitBothBottom 0.0150 (n=20) Bvh8RefitBothUpper 0.0090 (n=20)
+v2|2|st-knn s=2 whole(1 enc) med 0.2369 ms [min 0.1750 max 0.2854] | split-sum med 0.2538 | StClear 0.0088 (n=20) StEe 0.1450 (n=20) StInsert 0.0067 (n=10) StVt 0.0925 (n=20)
+v2|2|st-knn s=1 whole(1 enc) med 0.4039 ms [min 0.2533 max 2.7719] | split-sum med 0.2454 | StClear 0.0092 (n=20) StEe 0.1400 (n=20) StInsert 0.0066 (n=20) StVt 0.0893 (n=20)
+base|3|
+base|3|bvh8 s=1 whole(1 enc) med 0.1230 ms [min 0.1096 max 0.1723] | split-sum med 0.1241 | Bvh8QueryBoth 0.1092 (n=25) Bvh8RefitBothBottom 0.0091 (n=25) Bvh8RefitBothUpper 0.0062 (n=25)
+base|3|st-knn s=2 whole(1 enc) med 0.1160 ms [min 0.0595 max 4.0854] | split-sum med 0.4457 | StClear 0.0643 (n=25) StEe 0.0785 (n=25) StInsert 0.2411 (n=12) StVt 0.1970 (n=25)
+base|3|st-knn s=1 whole(1 enc) med 0.2898 ms [min 0.0927 max 2.8886] | split-sum med 0.0940 | StClear 0.0024 (n=25) StEe 0.0415 (n=25) StInsert 0.0043 (n=25) StVt 0.0459 (n=25)
+base|3|
+base|3|bvh8 s=1 whole(1 enc) med 0.1116 ms [min 0.0502 max 0.1166] | split-sum med 0.1128 | Bvh8QueryBoth 0.0953 (n=25) Bvh8RefitBothBottom 0.0103 (n=25) Bvh8RefitBothUpper 0.0073 (n=25)
+base|3|st-knn s=2 whole(1 enc) med 0.0574 ms [min 0.0091 max 0.0854] | split-sum med 0.0560 | StClear 0.0020 (n=25) StEe 0.0366 (n=25) StInsert 0.0040 (n=12) StVt 0.0170 (n=25)
+base|3|st-knn s=1 whole(1 enc) med 0.0807 ms [min 0.0310 max 0.0877] | split-sum med 0.0832 | StClear 0.0022 (n=25) StEe 0.0375 (n=25) StInsert 0.0040 (n=25) StVt 0.0399 (n=25)
+base|3|
+base|3|bvh8 s=1 whole(1 enc) med 0.1961 ms [min 0.1468 max 5.3800] | split-sum med 0.2305 | Bvh8QueryBoth 0.2075 (n=25) Bvh8RefitBothBottom 0.0120 (n=25) Bvh8RefitBothUpper 0.0068 (n=25)
+base|3|st-knn s=2 whole(1 enc) med 0.1253 ms [min 0.0600 max 2.3930] | split-sum med 0.1370 | StClear 0.0144 (n=25) StEe 0.0643 (n=25) StInsert 0.0142 (n=12) StVt 0.0578 (n=25)
+base|3|st-knn s=1 whole(1 enc) med 0.0795 ms [min 0.0754 max 0.0860] | split-sum med 0.0808 | StClear 0.0022 (n=25) StEe 0.0415 (n=25) StInsert 0.0039 (n=25) StVt 0.0333 (n=25)
+base|3|
+base|3|bvh8 s=1 whole(1 enc) med 0.1245 ms [min 0.1185 max 0.1313] | split-sum med 0.1259 | Bvh8QueryBoth 0.1085 (n=25) Bvh8RefitBothBottom 0.0101 (n=25) Bvh8RefitBothUpper 0.0070 (n=25)
+base|3|st-knn s=2 whole(1 enc) med 0.0580 ms [min 0.0502 max 0.0919] | split-sum med 0.0593 | StClear 0.0021 (n=25) StEe 0.0398 (n=25) StInsert 0.0040 (n=12) StVt 0.0158 (n=25)
+base|3|st-knn s=1 whole(1 enc) med 0.0882 ms [min 0.0806 max 0.1289] | split-sum med 0.0889 | StClear 0.0022 (n=25) StEe 0.0382 (n=25) StInsert 0.0040 (n=25) StVt 0.0442 (n=25)
+base|3|
+base|3|bvh8 s=1 whole(1 enc) med 0.5952 ms [min 0.5056 max 2.7272] | split-sum med 0.5706 | Bvh8QueryBoth 0.5470 (n=20) Bvh8RefitBothBottom 0.0142 (n=20) Bvh8RefitBothUpper 0.0083 (n=20)
+base|3|st-knn s=2 whole(1 enc) med 0.2688 ms [min 0.1733 max 5.4952] | split-sum med 0.4565 | StClear 0.0670 (n=20) StEe 0.2291 (n=20) StInsert 0.1329 (n=10) StVt 0.1570 (n=20)
+base|3|st-knn s=1 whole(1 enc) med 0.2450 ms [min 0.2228 max 0.2929] | split-sum med 0.2454 | StClear 0.0026 (n=20) StEe 0.1422 (n=20) StInsert 0.0065 (n=20) StVt 0.0932 (n=20)
+v2|3|
+v2|3|bvh8 s=1 whole(1 enc) med 0.1257 ms [min 0.1067 max 0.2000] | split-sum med 0.1805 | Bvh8QueryBoth 0.1650 (n=25) Bvh8RefitBothBottom 0.0190 (n=25) Bvh8RefitBothUpper 0.0067 (n=25)
+v2|3|st-knn s=2 whole(1 enc) med 0.2500 ms [min 0.0667 max 1.8899] | split-sum med 0.1258 | StClear 0.0113 (n=25) StEe 0.0559 (n=25) StInsert 0.0065 (n=12) StVt 0.0526 (n=25)
+v2|3|st-knn s=1 whole(1 enc) med 0.0855 ms [min 0.0783 max 0.1464] | split-sum med 0.0860 | StClear 0.0048 (n=25) StEe 0.0376 (n=25) StInsert 0.0040 (n=25) StVt 0.0397 (n=25)
+v2|3|
+v2|3|bvh8 s=1 whole(1 enc) med 0.1146 ms [min 0.0471 max 0.1369] | split-sum med 0.1110 | Bvh8QueryBoth 0.0957 (n=25) Bvh8RefitBothBottom 0.0090 (n=25) Bvh8RefitBothUpper 0.0061 (n=25)
+v2|3|st-knn s=2 whole(1 enc) med 0.0740 ms [min 0.0118 max 0.1254] | split-sum med 0.0740 | StClear 0.0047 (n=25) StEe 0.0518 (n=25) StInsert 0.0040 (n=12) StVt 0.0210 (n=25)
+v2|3|st-knn s=1 whole(1 enc) med 0.1215 ms [min 0.0309 max 2.1084] | split-sum med 0.4047 | StClear 0.0803 (n=25) StEe 0.1161 (n=25) StInsert 0.0770 (n=25) StVt 0.1077 (n=25)
+v2|3|
+v2|3|bvh8 s=1 whole(1 enc) med 0.1647 ms [min 0.1538 max 0.2191] | split-sum med 0.1662 | Bvh8QueryBoth 0.1484 (n=25) Bvh8RefitBothBottom 0.0104 (n=25) Bvh8RefitBothUpper 0.0071 (n=25)
+v2|3|st-knn s=2 whole(1 enc) med 0.0625 ms [min 0.0556 max 0.0825] | split-sum med 0.0618 | StClear 0.0045 (n=25) StEe 0.0401 (n=25) StInsert 0.0038 (n=12) StVt 0.0164 (n=25)
+v2|3|st-knn s=1 whole(1 enc) med 0.0780 ms [min 0.0725 max 0.1088] | split-sum med 0.0955 | StClear 0.0047 (n=25) StEe 0.0505 (n=25) StInsert 0.0039 (n=25) StVt 0.0343 (n=25)
+v2|3|
+v2|3|bvh8 s=1 whole(1 enc) med 0.3973 ms [min 0.1350 max 3.2775] | split-sum med 0.3938 | Bvh8QueryBoth 0.1972 (n=25) Bvh8RefitBothBottom 0.1013 (n=25) Bvh8RefitBothUpper 0.0560 (n=25)
+v2|3|st-knn s=2 whole(1 enc) med 0.0876 ms [min 0.0539 max 0.3886] | split-sum med 0.0621 | StClear 0.0045 (n=25) StEe 0.0384 (n=25) StInsert 0.0040 (n=12) StVt 0.0158 (n=25)
+v2|3|st-knn s=1 whole(1 enc) med 0.0891 ms [min 0.0827 max 0.1659] | split-sum med 0.0884 | StClear 0.0045 (n=25) StEe 0.0374 (n=25) StInsert 0.0039 (n=25) StVt 0.0424 (n=25)
+v2|3|
+v2|3|bvh8 s=1 whole(1 enc) med 0.7105 ms [min 0.5965 max 2.9167] | split-sum med 0.6090 | Bvh8QueryBoth 0.5853 (n=20) Bvh8RefitBothBottom 0.0150 (n=20) Bvh8RefitBothUpper 0.0090 (n=20)
+v2|3|st-knn s=2 whole(1 enc) med 0.2354 ms [min 0.1593 max 0.2633] | split-sum med 0.2438 | StClear 0.0091 (n=20) StEe 0.1472 (n=20) StInsert 0.0065 (n=10) StVt 0.0886 (n=20)
+v2|3|st-knn s=1 whole(1 enc) med 0.7283 ms [min 0.2665 max 2.4411] | split-sum med 0.3346 | StClear 0.0234 (n=20) StEe 0.1565 (n=20) StInsert 0.0159 (n=20) StVt 0.1222 (n=20)
+base|4|
+base|4|bvh8 s=1 whole(1 enc) med 0.1329 ms [min 0.1166 max 2.6739] | split-sum med 0.1245 | Bvh8QueryBoth 0.1071 (n=25) Bvh8RefitBothBottom 0.0102 (n=25) Bvh8RefitBothUpper 0.0071 (n=25)
+base|4|st-knn s=2 whole(1 enc) med 0.0606 ms [min 0.0540 max 0.0948] | split-sum med 0.0613 | StClear 0.0022 (n=25) StEe 0.0402 (n=25) StInsert 0.0041 (n=12) StVt 0.0166 (n=25)
+base|4|st-knn s=1 whole(1 enc) med 0.0943 ms [min 0.0832 max 0.1274] | split-sum med 0.1177 | StClear 0.0024 (n=25) StEe 0.0601 (n=25) StInsert 0.0043 (n=25) StVt 0.0495 (n=25)
+base|4|
+base|4|bvh8 s=1 whole(1 enc) med 0.1714 ms [min 0.0585 max 2.4311] | split-sum med 0.3739 | Bvh8QueryBoth 0.1909 (n=25) Bvh8RefitBothBottom 0.1110 (n=25) Bvh8RefitBothUpper 0.0637 (n=25)
+base|4|st-knn s=2 whole(1 enc) med 0.0663 ms [min 0.0092 max 0.3242] | split-sum med 0.0610 | StClear 0.0022 (n=25) StEe 0.0403 (n=25) StInsert 0.0041 (n=12) StVt 0.0192 (n=25)
+base|4|st-knn s=1 whole(1 enc) med 0.0873 ms [min 0.0323 max 0.1486] | split-sum med 0.0896 | StClear 0.0023 (n=25) StEe 0.0404 (n=25) StInsert 0.0041 (n=25) StVt 0.0425 (n=25)
+base|4|
+base|4|bvh8 s=1 whole(1 enc) med 0.2295 ms [min 0.1575 max 4.1198] | split-sum med 0.8835 | Bvh8QueryBoth 0.4703 (n=25) Bvh8RefitBothBottom 0.2606 (n=25) Bvh8RefitBothUpper 0.0075 (n=25)
+base|4|st-knn s=2 whole(1 enc) med 0.2087 ms [min 0.0737 max 2.7060] | split-sum med 0.0863 | StClear 0.0023 (n=25) StEe 0.0462 (n=25) StInsert 0.0043 (n=12) StVt 0.0302 (n=25)
+base|4|st-knn s=1 whole(1 enc) med 0.0840 ms [min 0.0795 max 0.0880] | split-sum med 0.0873 | StClear 0.0023 (n=25) StEe 0.0451 (n=25) StInsert 0.0040 (n=25) StVt 0.0360 (n=25)
+base|4|
+base|4|bvh8 s=1 whole(1 enc) med 0.1712 ms [min 0.1300 max 0.2175] | split-sum med 0.2542 | Bvh8QueryBoth 0.1859 (n=25) Bvh8RefitBothBottom 0.0507 (n=25) Bvh8RefitBothUpper 0.0070 (n=25)
+base|4|st-knn s=2 whole(1 enc) med 0.1600 ms [min 0.0595 max 1.6737] | split-sum med 0.2057 | StClear 0.0140 (n=25) StEe 0.0825 (n=25) StInsert 0.0198 (n=12) StVt 0.0967 (n=25)
+base|4|st-knn s=1 whole(1 enc) med 0.0978 ms [min 0.0899 max 0.1863] | split-sum med 0.0983 | StClear 0.0023 (n=25) StEe 0.0425 (n=25) StInsert 0.0041 (n=25) StVt 0.0485 (n=25)
+base|4|
+base|4|bvh8 s=1 whole(1 enc) med 1.0239 ms [min 0.6535 max 2.0814] | split-sum med 0.7228 | Bvh8QueryBoth 0.6637 (n=20) Bvh8RefitBothBottom 0.0320 (n=20) Bvh8RefitBothUpper 0.0243 (n=20)
+base|4|st-knn s=2 whole(1 enc) med 0.2475 ms [min 0.1689 max 0.2948] | split-sum med 0.2595 | StClear 0.0026 (n=20) StEe 0.1627 (n=20) StInsert 0.0065 (n=10) StVt 0.1009 (n=20)
+base|4|st-knn s=1 whole(1 enc) med 0.6756 ms [min 0.2693 max 3.3893] | split-sum med 0.3708 | StClear 0.0129 (n=20) StEe 0.1824 (n=20) StInsert 0.0162 (n=20) StVt 0.1348 (n=20)
+v2|4|
+v2|4|bvh8 s=1 whole(1 enc) med 0.1261 ms [min 0.1125 max 0.1639] | split-sum med 0.1245 | Bvh8QueryBoth 0.1071 (n=25) Bvh8RefitBothBottom 0.0104 (n=25) Bvh8RefitBothUpper 0.0073 (n=25)
+v2|4|st-knn s=2 whole(1 enc) med 0.0570 ms [min 0.0524 max 0.0880] | split-sum med 0.0576 | StClear 0.0045 (n=25) StEe 0.0364 (n=25) StInsert 0.0041 (n=12) StVt 0.0150 (n=25)
+v2|4|st-knn s=1 whole(1 enc) med 0.0837 ms [min 0.0760 max 0.1359] | split-sum med 0.0855 | StClear 0.0045 (n=25) StEe 0.0360 (n=25) StInsert 0.0040 (n=25) StVt 0.0398 (n=25)
+v2|4|
+v2|4|bvh8 s=1 whole(1 enc) med 0.3961 ms [min 0.0641 max 3.4949] | split-sum med 0.2742 | Bvh8QueryBoth 0.1125 (n=25) Bvh8RefitBothBottom 0.0841 (n=25) Bvh8RefitBothUpper 0.0118 (n=25)
+v2|4|st-knn s=2 whole(1 enc) med 0.0770 ms [min 0.0115 max 0.3806] | split-sum med 0.0561 | StClear 0.0045 (n=25) StEe 0.0349 (n=25) StInsert 0.0040 (n=12) StVt 0.0163 (n=25)
+v2|4|st-knn s=1 whole(1 enc) med 0.0767 ms [min 0.0298 max 0.0882] | split-sum med 0.0804 | StClear 0.0047 (n=25) StEe 0.0353 (n=25) StInsert 0.0041 (n=25) StVt 0.0360 (n=25)
+v2|4|
+v2|4|bvh8 s=1 whole(1 enc) med 0.1591 ms [min 0.1427 max 0.1882] | split-sum med 0.2092 | Bvh8QueryBoth 0.1912 (n=25) Bvh8RefitBothBottom 0.0090 (n=25) Bvh8RefitBothUpper 0.0061 (n=25)
+v2|4|st-knn s=2 whole(1 enc) med 0.3525 ms [min 0.0540 max 3.3967] | split-sum med 0.1576 | StClear 0.0191 (n=25) StEe 0.0523 (n=25) StInsert 0.0083 (n=12) StVt 0.0356 (n=25)
+v2|4|st-knn s=1 whole(1 enc) med 0.0793 ms [min 0.0741 max 0.4174] | split-sum med 0.0811 | StClear 0.0047 (n=25) StEe 0.0408 (n=25) StInsert 0.0040 (n=25) StVt 0.0315 (n=25)
+v2|4|
+v2|4|bvh8 s=1 whole(1 enc) med 0.1259 ms [min 0.1180 max 0.1391] | split-sum med 0.1255 | Bvh8QueryBoth 0.1088 (n=25) Bvh8RefitBothBottom 0.0095 (n=25) Bvh8RefitBothUpper 0.0067 (n=25)
+v2|4|st-knn s=2 whole(1 enc) med 0.0846 ms [min 0.0521 max 0.1104] | split-sum med 0.0590 | StClear 0.0045 (n=25) StEe 0.0368 (n=25) StInsert 0.0040 (n=12) StVt 0.0151 (n=25)
+v2|4|st-knn s=1 whole(1 enc) med 0.1113 ms [min 0.0831 max 4.4242] | split-sum med 0.6210 | StClear 0.1392 (n=25) StEe 0.1441 (n=25) StInsert 0.1249 (n=25) StVt 0.1726 (n=25)
+v2|4|
+v2|4|bvh8 s=1 whole(1 enc) med 0.7999 ms [min 0.6085 max 4.1758] | split-sum med 1.0042 | Bvh8QueryBoth 0.7592 (n=20) Bvh8RefitBothBottom 0.1694 (n=20) Bvh8RefitBothUpper 0.0899 (n=20)
+v2|4|st-knn s=2 whole(1 enc) med 0.2320 ms [min 0.1645 max 0.3155] | split-sum med 0.2345 | StClear 0.0087 (n=20) StEe 0.1402 (n=20) StInsert 0.0067 (n=10) StVt 0.0850 (n=20)
+v2|4|st-knn s=1 whole(1 enc) med 0.5569 ms [min 0.2495 max 3.9326] | split-sum med 0.3441 | StClear 0.0237 (n=20) StEe 0.1981 (n=20) StInsert 0.0224 (n=20) StVt 0.1312 (n=20)
+base|5|
+base|5|bvh8 s=1 whole(1 enc) med 0.1160 ms [min 0.1048 max 0.1344] | split-sum med 0.1170 | Bvh8QueryBoth 0.0995 (n=25) Bvh8RefitBothBottom 0.0102 (n=25) Bvh8RefitBothUpper 0.0071 (n=25)
+base|5|st-knn s=2 whole(1 enc) med 0.0774 ms [min 0.0479 max 0.1328] | split-sum med 0.0555 | StClear 0.0020 (n=25) StEe 0.0369 (n=25) StInsert 0.0039 (n=12) StVt 0.0150 (n=25)
+base|5|st-knn s=1 whole(1 enc) med 0.0812 ms [min 0.0709 max 0.1222] | split-sum med 0.0882 | StClear 0.0022 (n=25) StEe 0.0377 (n=25) StInsert 0.0039 (n=25) StVt 0.0437 (n=25)
+base|5|
+base|5|bvh8 s=1 whole(1 enc) med 0.1339 ms [min 0.0460 max 3.3814] | split-sum med 0.1379 | Bvh8QueryBoth 0.1204 (n=25) Bvh8RefitBothBottom 0.0167 (n=25) Bvh8RefitBothUpper 0.0073 (n=25)
+base|5|st-knn s=2 whole(1 enc) med 0.1310 ms [min 0.0161 max 2.4055] | split-sum med 0.0811 | StClear 0.0022 (n=25) StEe 0.0367 (n=25) StInsert 0.0040 (n=12) StVt 0.0382 (n=25)
+base|5|st-knn s=1 whole(1 enc) med 0.0795 ms [min 0.0290 max 0.0822] | split-sum med 0.0802 | StClear 0.0022 (n=25) StEe 0.0357 (n=25) StInsert 0.0038 (n=25) StVt 0.0384 (n=25)
+base|5|
+base|5|bvh8 s=1 whole(1 enc) med 0.1600 ms [min 0.1387 max 0.2055] | split-sum med 0.1575 | Bvh8QueryBoth 0.1405 (n=25) Bvh8RefitBothBottom 0.0103 (n=25) Bvh8RefitBothUpper 0.0070 (n=25)
+base|5|st-knn s=2 whole(1 enc) med 0.0620 ms [min 0.0556 max 0.0858] | split-sum med 0.0753 | StClear 0.0018 (n=25) StEe 0.0408 (n=25) StInsert 0.0037 (n=12) StVt 0.0175 (n=25)
+base|5|st-knn s=1 whole(1 enc) med 0.2969 ms [min 0.0784 max 3.7433] | split-sum med 0.1216 | StClear 0.0025 (n=25) StEe 0.0652 (n=25) StInsert 0.0042 (n=25) StVt 0.0420 (n=25)
+base|5|
+base|5|bvh8 s=1 whole(1 enc) med 0.1226 ms [min 0.1117 max 0.3413] | split-sum med 0.1220 | Bvh8QueryBoth 0.1055 (n=25) Bvh8RefitBothBottom 0.0096 (n=25) Bvh8RefitBothUpper 0.0069 (n=25)
+base|5|st-knn s=2 whole(1 enc) med 0.0796 ms [min 0.0508 max 0.1019] | split-sum med 0.0588 | StClear 0.0019 (n=25) StEe 0.0377 (n=25) StInsert 0.0040 (n=12) StVt 0.0156 (n=25)
+base|5|st-knn s=1 whole(1 enc) med 0.0882 ms [min 0.0823 max 0.1386] | split-sum med 0.0885 | StClear 0.0022 (n=25) StEe 0.0386 (n=25) StInsert 0.0040 (n=25) StVt 0.0440 (n=25)
+base|5|
+base|5|bvh8 s=1 whole(1 enc) med 0.5749 ms [min 0.5345 max 0.6129] | split-sum med 0.5738 | Bvh8QueryBoth 0.5507 (n=20) Bvh8RefitBothBottom 0.0146 (n=20) Bvh8RefitBothUpper 0.0086 (n=20)
+base|5|st-knn s=2 whole(1 enc) med 0.5577 ms [min 0.2064 max 4.3527] | split-sum med 0.5117 | StClear 0.0666 (n=20) StEe 0.2535 (n=20) StInsert 0.0405 (n=10) StVt 0.1290 (n=20)
+base|5|st-knn s=1 whole(1 enc) med 0.2422 ms [min 0.2227 max 0.3235] | split-sum med 0.2456 | StClear 0.0027 (n=20) StEe 0.1424 (n=20) StInsert 0.0066 (n=20) StVt 0.0949 (n=20)
+v2|5|
+v2|5|bvh8 s=1 whole(1 enc) med 0.1220 ms [min 0.1120 max 0.1342] | split-sum med 0.1238 | Bvh8QueryBoth 0.1086 (n=25) Bvh8RefitBothBottom 0.0091 (n=25) Bvh8RefitBothUpper 0.0063 (n=25)
+v2|5|st-knn s=2 whole(1 enc) med 0.0630 ms [min 0.0482 max 0.1169] | split-sum med 0.0785 | StClear 0.0047 (n=25) StEe 0.0536 (n=25) StInsert 0.0040 (n=12) StVt 0.0156 (n=25)
+v2|5|st-knn s=1 whole(1 enc) med 0.2847 ms [min 0.0851 max 3.5418] | split-sum med 0.3048 | StClear 0.0158 (n=25) StEe 0.0624 (n=25) StInsert 0.0149 (n=25) StVt 0.0960 (n=25)
+v2|5|
+v2|5|bvh8 s=1 whole(1 enc) med 0.1114 ms [min 0.0499 max 0.1584] | split-sum med 0.1120 | Bvh8QueryBoth 0.0953 (n=25) Bvh8RefitBothBottom 0.0097 (n=25) Bvh8RefitBothUpper 0.0069 (n=25)
+v2|5|st-knn s=2 whole(1 enc) med 0.0534 ms [min 0.0112 max 0.0820] | split-sum med 0.0550 | StClear 0.0045 (n=25) StEe 0.0332 (n=25) StInsert 0.0038 (n=12) StVt 0.0186 (n=25)
+v2|5|st-knn s=1 whole(1 enc) med 0.0970 ms [min 0.0345 max 4.0445] | split-sum med 0.5656 | StClear 0.0203 (n=25) StEe 0.1027 (n=25) StInsert 0.0337 (n=25) StVt 0.0701 (n=25)
+v2|5|
+v2|5|bvh8 s=1 whole(1 enc) med 0.2503 ms [min 0.1596 max 1.0570] | split-sum med 0.2299 | Bvh8QueryBoth 0.1944 (n=25) Bvh8RefitBothBottom 0.0321 (n=25) Bvh8RefitBothUpper 0.0110 (n=25)
+v2|5|st-knn s=2 whole(1 enc) med 0.0742 ms [min 0.0569 max 0.1358] | split-sum med 0.0765 | StClear 0.0046 (n=25) StEe 0.0412 (n=25) StInsert 0.0039 (n=12) StVt 0.0291 (n=25)
+v2|5|st-knn s=1 whole(1 enc) med 0.0824 ms [min 0.0775 max 0.1036] | split-sum med 0.0794 | StClear 0.0045 (n=25) StEe 0.0398 (n=25) StInsert 0.0037 (n=25) StVt 0.0316 (n=25)
+v2|5|
+v2|5|bvh8 s=1 whole(1 enc) med 0.2495 ms [min 0.1214 max 3.5260] | split-sum med 0.1755 | Bvh8QueryBoth 0.1607 (n=25) Bvh8RefitBothBottom 0.0084 (n=25) Bvh8RefitBothUpper 0.0061 (n=25)
+v2|5|st-knn s=2 whole(1 enc) med 0.2471 ms [min 0.0562 max 1.8502] | split-sum med 0.1577 | StClear 0.0133 (n=25) StEe 0.0574 (n=25) StInsert 0.0143 (n=12) StVt 0.0635 (n=25)
+v2|5|st-knn s=1 whole(1 enc) med 0.0908 ms [min 0.0870 max 0.0960] | split-sum med 0.0920 | StClear 0.0047 (n=25) StEe 0.0390 (n=25) StInsert 0.0040 (n=25) StVt 0.0442 (n=25)
+v2|5|
+v2|5|bvh8 s=1 whole(1 enc) med 0.8496 ms [min 0.5987 max 3.2569] | split-sum med 0.6300 | Bvh8QueryBoth 0.6045 (n=20) Bvh8RefitBothBottom 0.0152 (n=20) Bvh8RefitBothUpper 0.0090 (n=20)
+v2|5|st-knn s=2 whole(1 enc) med 0.2394 ms [min 0.1691 max 0.2950] | split-sum med 0.2501 | StClear 0.0085 (n=20) StEe 0.1465 (n=20) StInsert 0.0065 (n=10) StVt 0.0902 (n=20)
+v2|5|st-knn s=1 whole(1 enc) med 0.3341 ms [min 0.2513 max 2.9763] | split-sum med 0.2636 | StClear 0.0096 (n=20) StEe 0.1523 (n=20) StInsert 0.0071 (n=20) StVt 0.0939 (n=20)

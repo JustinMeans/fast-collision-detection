@@ -1,0 +1,12 @@
+AB|st-knn s=2|8K Two-Layer Shear|A 0.0743 [min 0.0610]|B 0.0724 [min 0.0591]|B/A 0.974
+AB|st-knn s=2|8K Folding Impact|A 0.0650 [min 0.0095]|B 0.0628 [min 0.0120]|B/A 0.965
+AB|st-knn s=2|8K Single-Layer Fold|A 0.0878 [min 0.0624]|B 0.0843 [min 0.0609]|B/A 0.960
+AB|st-knn s=2|8K Rotated Crossing|A 0.0964 [min 0.0597]|B 0.0921 [min 0.0563]|B/A 0.956
+AB|st-knn s=2|32K Two-Layer Shear|A 0.2488 [min 0.1755]|B 0.2406 [min 0.1641]|B/A 0.967
+AB|st-knn s=2|SUM|A 0.5723|B 0.5522|speedup A/B 1.036x
+AB|st-knn s=1|8K Two-Layer Shear|A 0.0930 [min 0.0829]|B 0.0881 [min 0.0788]|B/A 0.948
+AB|st-knn s=1|8K Folding Impact|A 0.0860 [min 0.0315]|B 0.0806 [min 0.0311]|B/A 0.937
+AB|st-knn s=1|8K Single-Layer Fold|A 0.0851 [min 0.0792]|B 0.0816 [min 0.0757]|B/A 0.959
+AB|st-knn s=1|8K Rotated Crossing|A 0.0955 [min 0.0899]|B 0.0908 [min 0.0837]|B/A 0.951
+AB|st-knn s=1|32K Two-Layer Shear|A 0.2575 [min 0.2221]|B 0.2427 [min 0.2158]|B/A 0.943
+AB|st-knn s=1|SUM|A 0.6171|B 0.5839|speedup A/B 1.057x

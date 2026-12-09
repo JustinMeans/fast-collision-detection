@@ -1,0 +1,13 @@
+# fcd-prof on Apple M1 Ultra; stageBoundary=true dispatchBoundary=false
+AB|st-knn s=2|8K Two-Layer Shear|A 0.1909 [min 0.0916]|B 0.1897 [min 0.0983]|B/A 0.994
+AB|st-knn s=2|8K Folding Impact|A 0.1128 [min 0.0187]|B 0.1182 [min 0.0239]|B/A 1.048
+AB|st-knn s=2|8K Single-Layer Fold|A 0.1288 [min 0.1014]|B 0.1324 [min 0.1002]|B/A 1.028
+AB|st-knn s=2|8K Rotated Crossing|A 0.1215 [min 0.0932]|B 0.1272 [min 0.0932]|B/A 1.047
+AB|st-knn s=2|32K Two-Layer Shear|A 0.3097 [min 0.2243]|B 0.3487 [min 0.2531]|B/A 1.126
+AB|st-knn s=2|SUM|A 0.8638|B 0.9163|speedup A/B 0.943x
+AB|st-knn s=1|8K Two-Layer Shear|A 0.1582 [min 0.1384]|B 0.1533 [min 0.1311]|B/A 0.968
+AB|st-knn s=1|8K Folding Impact|A 0.1527 [min 0.0634]|B 0.1459 [min 0.0633]|B/A 0.955
+AB|st-knn s=1|8K Single-Layer Fold|A 0.1538 [min 0.1348]|B 0.1481 [min 0.1307]|B/A 0.963
+AB|st-knn s=1|8K Rotated Crossing|A 0.1657 [min 0.1485]|B 0.1585 [min 0.1408]|B/A 0.957
+AB|st-knn s=1|32K Two-Layer Shear|A 0.3208 [min 0.3015]|B 0.3616 [min 0.3392]|B/A 1.127
+AB|st-knn s=1|SUM|A 0.9513|B 0.9674|speedup A/B 0.983x

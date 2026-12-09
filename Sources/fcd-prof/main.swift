@@ -26,6 +26,17 @@ let nsPerTick = Double(c1 - c0) / Double(max(1, g1 - g0))
 
 func median(_ a: [Double]) -> Double { if a.isEmpty { return 0 }; let s = a.sorted(); return s[s.count / 2] }
 
+if let i = CommandLine.arguments.firstIndex(of: "--ab") {
+    let a = CommandLine.arguments
+    let env = a[i + 1]
+    runAB(device: device, envVar: env, a: a[i + 2], b: a[i + 3], runs: a.count > i + 4 ? Int(a[i + 4])! : 5, backend: env.contains("BVH") ? .bvh8 : .stKnn); exit(0)
+}
+if let i = CommandLine.arguments.firstIndex(of: "--count") {
+    runCount(device: device, src: CommandLine.arguments[i + 1]); exit(0)
+}
+if let i = CommandLine.arguments.firstIndex(of: "--occ") {
+    runOcc(device: device, paths: Array(CommandLine.arguments[(i + 1)...])); exit(0)
+}
 if let i = CommandLine.arguments.firstIndex(of: "--dump"), i + 1 < CommandLine.arguments.count {
     runDump(device: device, path: CommandLine.arguments[i + 1]); exit(0)
 }

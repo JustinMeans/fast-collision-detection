@@ -1,0 +1,7 @@
+# fcd-prof on Apple M1 Ultra; stageBoundary=true dispatchBoundary=false
+AB|bvh8 s=1|8K Two-Layer Shear|A 1.5586 [min 0.3909]|B 1.5634 [min 0.4067]|B/A 1.003
+AB|bvh8 s=1|8K Folding Impact|A 1.4545 [min 0.1490]|B 1.4296 [min 0.2476]|B/A 0.983
+AB|bvh8 s=1|8K Single-Layer Fold|A 1.6715 [min 0.4633]|B 1.7054 [min 0.4780]|B/A 1.020
+AB|bvh8 s=1|8K Rotated Crossing|A 1.5800 [min 0.4079]|B 1.5857 [min 0.4121]|B/A 1.004
+AB|bvh8 s=1|32K Two-Layer Shear|A 2.2174 [min 1.1184]|B 2.2785 [min 0.9525]|B/A 1.028
+AB|bvh8 s=1|SUM|A 8.4820|B 8.5626|speedup A/B 0.991x
