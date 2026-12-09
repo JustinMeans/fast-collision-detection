@@ -26,6 +26,9 @@ let nsPerTick = Double(c1 - c0) / Double(max(1, g1 - g0))
 
 func median(_ a: [Double]) -> Double { if a.isEmpty { return 0 }; let s = a.sorted(); return s[s.count / 2] }
 
+if let i = CommandLine.arguments.firstIndex(of: "--dump"), i + 1 < CommandLine.arguments.count {
+    runDump(device: device, path: CommandLine.arguments[i + 1]); exit(0)
+}
 let only = CommandLine.arguments.dropFirst().first
 let scenarios = makeScenarios()
 let specs: [(String, CollisionBackend, Int, Int)] = [
